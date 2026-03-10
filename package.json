@@ -1,0 +1,54 @@
+{
+  "name": "@alex-roc/xlsform2json",
+  "version": "0.1.0",
+  "description": "Parse XLSForm Excel files and convert them to a JSON structure consumable by React Hook Form + Yup",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./yup": {
+      "types": "./dist/yup.d.ts",
+      "import": "./dist/yup.mjs",
+      "require": "./dist/yup.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alex-roc/xlsform2json"
+  },
+  "keywords": ["xlsform", "xls", "form", "json", "react-hook-form", "yup", "survey"],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm run typecheck"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "peerDependencies": {
+    "yup": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "yup": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "typescript": "^5.x",
+    "tsup": "^8.x",
+    "vitest": "^1.x",
+    "yup": "^1.x"
+  }
+}
